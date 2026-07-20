@@ -247,7 +247,9 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = 3000;
+// Use the port our host gives us (Render/Railway set process.env.PORT);
+// fall back to 3000 when running on your own computer.
+const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-  console.log(`\n  Quiz game running!  Open http://localhost:${PORT}\n`);
+  console.log(`\n  Quiz game running on port ${PORT}\n`);
 });
