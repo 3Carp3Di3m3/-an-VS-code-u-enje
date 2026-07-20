@@ -1,0 +1,9 @@
+# Dependencies — anyone can rebuild these with `npm install`, so don't upload them
+node_modules/
+
+# Logs and OS/editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/

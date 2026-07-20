@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Clash — Multiplayer Trivia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="logo">Quiz Clash ⚡</h1>
+
+    <!-- All screens live here; JavaScript shows one at a time. -->
+
+    <!-- HOME: choose to host or join -->
+    <section id="screen-home" class="screen active">
+      <button id="btn-host" class="big">Create Game</button>
+      <div class="divider">or</div>
+      <div class="join-box">
+        <input id="input-code" placeholder="Game code" inputmode="numeric" maxlength="4" />
+        <input id="input-name" placeholder="Your nickname" maxlength="16" />
+        <button id="btn-join" class="big">Join Game</button>
+      </div>
+      <p id="home-error" class="error"></p>
+    </section>
+
+    <!-- HOST LOBBY: shows the code + who has joined -->
+    <section id="screen-host-lobby" class="screen">
+      <p class="muted">Players join at this code:</p>
+      <div id="room-code" class="code"></div>
+      <ul id="host-players" class="players"></ul>
+      <button id="btn-start" class="big">Start Game</button>
+    </section>
+
+    <!-- PLAYER LOBBY: waiting for host to start -->
+    <section id="screen-player-lobby" class="screen">
+      <p class="muted">You're in! Waiting for the host to start…</p>
+      <ul id="player-players" class="players"></ul>
+    </section>
+
+    <!-- QUESTION: everyone sees this at the same time -->
+    <section id="screen-question" class="screen">
+      <div class="q-header">
+        <span id="q-number" class="muted"></span>
+        <span id="q-timer" class="timer"></span>
+      </div>
+      <h2 id="q-text" class="question"></h2>
+      <div id="q-choices" class="choices"></div>
+      <p id="q-status" class="muted"></p>
+    </section>
+
+    <!-- RESULTS between questions: correct answer + leaderboard -->
+    <section id="screen-results" class="screen">
+      <h2 id="r-answer" class="reveal"></h2>
+      <ol id="r-board" class="board"></ol>
+    </section>
+
+    <!-- GAME OVER: final ranking -->
+    <section id="screen-over" class="screen">
+      <h2>Final Results 🏆</h2>
+      <ol id="o-board" class="board"></ol>
+      <button id="btn-again" class="big host-only">Play Again</button>
+      <p class="muted player-only">Waiting for the host…</p>
+    </section>
+  </div>
+
+  <!-- Socket.IO's client library is served automatically by the server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
